@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+
+<!-- Perplexity Computer Attribution — SEO Meta Tags -->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EV-CLEAR — Neutral Settlement Infrastructure for Fleet EV Charging</title>
+<meta name="description" content="EV-CLEAR is neutral settlement and verification infrastructure for medium- and heavy-duty fleet EV charging. Independent co-witnessing, cryptographic receipts, and on-chain settlement on Base L2.">
+<meta property="og:title" content="EV-CLEAR — Neutral Settlement Infrastructure for Fleet EV Charging">
+<meta property="og:description" content="Independent verification and on-chain settlement for MD/HD fleet EV charging. Cryptographic receipts, 4-way settlement, regulatory alignment.">
+<meta property="og:type" content="website">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "EV-CLEAR",
+  "description": "Neutral settlement and verification infrastructure for medium- and heavy-duty fleet EV charging",
+  "applicationCategory": "BlockchainApplication",
+  "operatingSystem": "Web",
+  "creator": {
+    "@type": "SoftwareApplication",
+    "name": "Perplexity Computer",
+    "url": "https://www.perplexity.ai/computer"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Graziano Labs Corp.",
+    "url": "https://github.com/marcoeg/evclear-proxy"
+  }
+}
+</script>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./page.css">
+</head>
+<body>
+  <!-- Skip nav -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header__inner container">
+      <a href="#hero" class="header__logo" aria-label="EV-CLEAR home">
+        <svg class="logo-mark" width="32" height="32" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 4L6 14v20l18 10 18-10V14L24 4z" stroke="currentColor" stroke-width="2" fill="none"/>
+          <path d="M24 4v40M6 14l18 10 18-10M6 34l18-10 18 10" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.4"/>
+          <circle cx="24" cy="24" r="4" fill="currentColor" opacity="0.9"/>
+          <circle cx="24" cy="4" r="2.5" fill="currentColor"/>
+          <circle cx="24" cy="44" r="2.5" fill="currentColor"/>
+          <circle cx="6" cy="14" r="2.5" fill="currentColor"/>
+          <circle cx="42" cy="14" r="2.5" fill="currentColor"/>
+          <circle cx="6" cy="34" r="2.5" fill="currentColor"/>
+          <circle cx="42" cy="34" r="2.5" fill="currentColor"/>
+        </svg>
+        <span class="logo-text">EV-CLEAR</span>
+      </a>
+      <nav class="header__nav" id="main-nav" aria-label="Main navigation">
+        <a href="#problem" class="nav-link">Problem</a>
+        <a href="#architecture" class="nav-link">Architecture</a>
+        <a href="#innovations" class="nav-link">Innovations</a>
+        <a href="#settlement" class="nav-link">Settlement</a>
+        <a href="#competitive" class="nav-link">Competitive</a>
+
+      </nav>
+      <div class="header__actions">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile nav overlay -->
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <a href="#problem" class="mobile-nav__link">Problem</a>
+        <a href="#architecture" class="mobile-nav__link">Architecture</a>
+        <a href="#innovations" class="mobile-nav__link">Innovations</a>
+        <a href="#settlement" class="mobile-nav__link">Settlement</a>
+        <a href="#competitive" class="mobile-nav__link">Competitive</a>
+        <a href="#regulatory" class="mobile-nav__link">Regulatory</a>
+        <a href="#tech-stack" class="mobile-nav__link">Tech Stack</a>
+        <a href="#impact" class="mobile-nav__link">LA28 &amp; Impact</a>
+
+        <a href="#team" class="mobile-nav__link">Team</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================================================
+         SECTION 1: HERO
+         ============================================================ -->
+    <section class="hero" id="hero">
+      <div class="hero__bg">
+        <img src="./assets/hero-bg.webp" alt="" width="1920" height="1080" loading="eager" aria-hidden="true">
+      </div>
+      <div class="hero__content container">
+        <div class="hero__logo-large" aria-hidden="true">
+          <svg width="80" height="80" viewBox="0 0 48 48" fill="none">
+            <path d="M24 4L6 14v20l18 10 18-10V14L24 4z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+            <path d="M24 4v40M6 14l18 10 18-10M6 34l18-10 18 10" stroke="currentColor" stroke-width="1" fill="none" opacity="0.35"/>
+            <circle cx="24" cy="24" r="5" fill="currentColor" opacity="0.85"/>
+            <circle cx="24" cy="4" r="3" fill="currentColor"/>
+            <circle cx="24" cy="44" r="3" fill="currentColor"/>
+            <circle cx="6" cy="14" r="3" fill="currentColor"/>
+            <circle cx="42" cy="14" r="3" fill="currentColor"/>
+            <circle cx="6" cy="34" r="3" fill="currentColor"/>
+            <circle cx="42" cy="34" r="3" fill="currentColor"/>
+          </svg>
+        </div>
+        <h1 class="hero__title">EV-CLEAR</h1>
+        <p class="hero__tagline">Neutral Settlement Infrastructure<br>for Fleet EV Charging</p>
+        <p class="hero__description">No neutral infrastructure exists to prove what energy was delivered, by whom, and under what conditions in multi-stakeholder MD/HD fleet charging. EV-CLEAR independently co-witnesses sessions, constructs cryptographic receipts, and settles payments using smart contracts on the Base blockchain.</p>
+        <div class="hero__cta">
+          <a href="#architecture" class="btn btn--primary">How It Works</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2: THE PROBLEM
+         ============================================================ -->
+    <section class="section" id="problem">
+      <div class="container container--narrow">
+        <div class="section__label">The Problem</div>
+        <h2 class="section__title">Fleet electrification is blocked by trust gaps</h2>
+        <div class="problem-content fade-in">
+          <p class="section__subtitle" style="margin-bottom: var(--space-6);">
+            Medium- and heavy-duty fleet charging involves multiple stakeholders&mdash;fleet operators, charge point operators, site hosts, utilities, and incentive programs. Today, no neutral party exists to independently verify what energy was delivered, by whom, and under what conditions.
+          </p>
+          <div class="problem-grid">
+            <div class="problem-card">
+              <div class="problem-card__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <h3>Deployment Friction</h3>
+              <p>Multi-party charging arrangements stall because no one trusts the other's metering and billing data.</p>
+            </div>
+            <div class="problem-card">
+              <div class="problem-card__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <h3>Audit Risk</h3>
+              <p>NEVI, LCFS 2026, and Justice40 funds demand verifiable session-level evidence that centralized platforms cannot independently provide.</p>
+            </div>
+            <div class="problem-card">
+              <div class="problem-card__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <h3>Slowed Electrification</h3>
+              <p>CARB Advanced Clean Fleets mandates require verifiable charging data. Without neutral settlement, fleet operators face compliance uncertainty.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3: HOW IT WORKS — FIVE-LAYER ARCHITECTURE
+         ============================================================ -->
+    <section class="section section--alt" id="architecture">
+      <div class="container">
+        <div class="section__label">How It Works</div>
+        <h2 class="section__title">Five-Layer Architecture</h2>
+        <p class="section__subtitle" style="margin-bottom: var(--space-8);">From physical infrastructure to on-chain settlement &mdash; each layer builds on the one below.</p>
+
+        <div class="architecture fade-in">
+          <div class="arch-layer arch-layer--5">
+            <div class="arch-layer__number">5</div>
+            <div class="arch-layer__content">
+              <h3>Settlement Plane</h3>
+              <p>Smart contracts on Base (Ethereum L2). Deterministic 4-way settlement. USDC stablecoin. Escrow with dispute window.</p>
+            </div>
+            <div class="arch-layer__tag">On-Chain</div>
+          </div>
+          <div class="arch-layer arch-layer--4">
+            <div class="arch-layer__number">4</div>
+            <div class="arch-layer__content">
+              <h3>Session Receipt Construction</h3>
+              <p>SessionReceiptV1 cryptographic receipts with SHA-256 evidence hashing, station identity, verified kWh, fleet binding, tariff &amp; SLA versioning.</p>
+            </div>
+            <div class="arch-layer__tag">Cryptographic</div>
+          </div>
+          <div class="arch-layer arch-layer--3">
+            <div class="arch-layer__number">3</div>
+            <div class="arch-layer__content">
+              <h3>Data &amp; Evidence Plane</h3>
+              <p>Append-only immutable evidence store (PostgreSQL). Seven-layer defense model for integrity.</p>
+            </div>
+            <div class="arch-layer__tag">Immutable</div>
+          </div>
+          <div class="arch-layer arch-layer--2">
+            <div class="arch-layer__number">2</div>
+            <div class="arch-layer__content">
+              <h3>Integration Plane</h3>
+              <p>Transparent OCPP proxy between charge points and CPO's CSMS. Supports OCPP 1.6 and 2.0.1. Passive evidence capture without altering pass-through behavior.</p>
+            </div>
+            <div class="arch-layer__tag">OCPP Proxy</div>
+          </div>
+          <div class="arch-layer arch-layer--1">
+            <div class="arch-layer__number">1</div>
+            <div class="arch-layer__content">
+              <h3>Physical &amp; Operational Layer</h3>
+              <p>Charge points, fleet vehicles, existing CPO/CSMS infrastructure. External — EV-CLEAR integrates without changes.</p>
+            </div>
+            <div class="arch-layer__tag">External</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4: KEY INNOVATIONS
+         ============================================================ -->
+    <section class="section" id="innovations">
+      <div class="container">
+        <div class="section__label">Key Innovations</div>
+        <h2 class="section__title">Six unique differentiators</h2>
+        <p class="section__subtitle" style="margin-bottom: var(--space-8);">No existing project — commercial or open-source — combines these capabilities.</p>
+
+        <div class="innovations-grid fade-in">
+          <div class="innovation-card">
+            <div class="innovation-card__number">01</div>
+            <h3>OCPP Proxy Co-Witness</h3>
+            <p>Passive evidence capture via transparent OCPP proxy. No commercial competitor deploys this architecture.</p>
+          </div>
+          <div class="innovation-card">
+            <div class="innovation-card__number">02</div>
+            <h3>Cryptographic Receipts</h3>
+            <p>SessionReceiptV1 dispute-grade receipts with SHA-256 evidence hashing. No commercial analog exists.</p>
+          </div>
+          <div class="innovation-card">
+            <div class="innovation-card__number">03</div>
+            <h3>Three-Party Settlement</h3>
+            <p>CPO / Site Host / Platform settlement. All competitors implement two-party at most.</p>
+          </div>
+          <div class="innovation-card">
+            <div class="innovation-card__number">04</div>
+            <h3>Fleet Identity Binding</h3>
+            <p>Fleet operator identity binding combined with charger-side evidence for end-to-end verification.</p>
+          </div>
+          <div class="innovation-card">
+            <div class="innovation-card__number">05</div>
+            <h3>Immutable Evidence Store</h3>
+            <p>Append-only evidence store on a production L2 (Base, Coinbase Ethereum L2).</p>
+          </div>
+          <div class="innovation-card">
+            <div class="innovation-card__number">06</div>
+            <h3>LCFS 2026 Aligned</h3>
+            <p>Structurally aligned with California LCFS 2026 third-party verification requirements. First verified reports due August 31, 2027.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 5: SETTLEMENT FLOW
+         ============================================================ -->
+    <section class="section section--alt" id="settlement">
+      <div class="container">
+        <div class="section__label">Settlement Flow</div>
+        <h2 class="section__title">4-Way On-Chain Settlement</h2>
+        <p class="section__subtitle" style="margin-bottom: var(--space-8);">Deterministic, transparent payment distribution. Every dollar accounted for on-chain.</p>
+
+        <div class="settlement fade-in">
+          <div class="settlement__example">
+            <div class="settlement__header">
+              <span class="settlement__label">Example Session</span>
+              <span class="settlement__value">150 kWh @ $0.35/kWh = <strong>$52.50</strong></span>
+            </div>
+          </div>
+
+          <div class="settlement__flow">
+            <div class="flow-step flow-step--source">
+              <div class="flow-step__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="22" height="12" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              </div>
+              <div class="flow-step__label">Fleet Operator</div>
+              <div class="flow-step__amount">$52.50</div>
+            </div>
+
+            <div class="flow-arrow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+
+            <div class="flow-step flow-step--escrow">
+              <div class="flow-step__icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div class="flow-step__label">USDC Escrow</div>
+              <div class="flow-step__sublabel">Smart Contract</div>
+            </div>
+
+            <div class="flow-arrow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+
+            <div class="flow-destinations">
+              <div class="flow-dest">
+                <span class="flow-dest__pct">70.1%</span>
+                <span class="flow-dest__label">CPO Margin</span>
+                <span class="flow-dest__amount">$36.83</span>
+              </div>
+              <div class="flow-dest">
+                <span class="flow-dest__pct">27.9%</span>
+                <span class="flow-dest__label">Site Host</span>
+                <span class="flow-dest__amount">$14.63</span>
+              </div>
+              <div class="flow-dest">
+                <span class="flow-dest__pct">2.0%</span>
+                <span class="flow-dest__label">Platform Fee</span>
+                <span class="flow-dest__amount">$1.05</span>
+              </div>
+              <div class="flow-dest flow-dest--incentive">
+                <span class="flow-dest__pct">+</span>
+                <span class="flow-dest__label">Incentive Pool</span>
+                <span class="flow-dest__amount">CARB / LADWP</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="settlement__note">Energy cost goes directly to Site Host from escrow. No off-chain CPO pass-through. Incentive pools funded by Program Authorities with uptime, volume, and demand response rewards.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 6: COMPETITIVE LANDSCAPE
+         ============================================================ -->
+    <section class="section" id="competitive">
+      <div class="container">
+        <div class="section__label">Competitive Landscape</div>
+        <h2 class="section__title">Market positioning</h2>
+
+        <!-- Table A: Blockchain + EV -->
+        <div class="comp-table-section fade-in">
+          <h3 class="comp-table__title">Blockchain + EV Charging Projects</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Project</th>
+                  <th>Blockchain</th>
+                  <th>OCPP Integration</th>
+                  <th>3-Party Settlement</th>
+                  <th>Fleet Focus</th>
+                  <th>Evidence Type</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row--highlight">
+                  <td><strong>EV-CLEAR</strong></td>
+                  <td>Base (ETH L2)</td>
+                  <td>OCPP proxy (core)</td>
+                  <td><span class="icon-check" aria-label="Yes">&#10003;</span></td>
+                  <td><span class="icon-check" aria-label="Yes">&#10003;</span></td>
+                  <td>SessionReceiptV1</td>
+                </tr>
+
+                <tr>
+                  <td>DIMO Network</td>
+                  <td>Polygon / EVM</td>
+                  <td><span class="icon-cross" aria-label="None">&times;</span></td>
+                  <td><span class="icon-cross" aria-label="No">&times;</span></td>
+                  <td>Fleet mode</td>
+                  <td>Telemetry attestations</td>
+                </tr>
+
+                <tr>
+                  <td>Powerledger</td>
+                  <td>Solana / ETH</td>
+                  <td>Not documented</td>
+                  <td><span class="icon-cross" aria-label="No">&times;</span></td>
+                  <td><span class="icon-cross" aria-label="No">&times;</span></td>
+                  <td>REC certificates</td>
+                </tr>
+                <tr>
+                  <td>Energy Web / EW-DOS</td>
+                  <td>EWC (PoA)</td>
+                  <td>Not deployed</td>
+                  <td><span class="icon-cross" aria-label="Not deployed">&times;</span></td>
+                  <td><span class="icon-cross" aria-label="No">&times;</span></td>
+                  <td>Digital asset anchors</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Table B: Conventional -->
+        <div class="comp-table-section fade-in" style="margin-top: var(--space-10);">
+          <h3 class="comp-table__title">Conventional Fleet Charging Platforms</h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Settlement</th>
+                  <th>Evidence</th>
+                  <th>Blockchain</th>
+                  <th>Trust Model</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row--highlight">
+                  <td><strong>EV-CLEAR</strong></td>
+                  <td>On-chain smart contracts</td>
+                  <td>Cryptographic receipts</td>
+                  <td>Base L2</td>
+                  <td>Trustless / verifiable</td>
+                </tr>
+                <tr>
+                  <td>Driivz</td>
+                  <td>Centralized billing</td>
+                  <td>SOC 2 Type II audit</td>
+                  <td><span class="icon-cross" aria-label="None">&times;</span></td>
+                  <td>Trusted third party</td>
+                </tr>
+                <tr>
+                  <td>ChargePoint</td>
+                  <td>Centralized billing</td>
+                  <td>Cloud records</td>
+                  <td><span class="icon-cross" aria-label="None">&times;</span></td>
+                  <td>Platform trust</td>
+                </tr>
+                <tr>
+                  <td>EV Connect</td>
+                  <td>Centralized billing</td>
+                  <td>Cloud records</td>
+                  <td><span class="icon-cross" aria-label="None">&times;</span></td>
+                  <td>Platform trust</td>
+                </tr>
+                <tr>
+                  <td>Ampcontrol</td>
+                  <td>N/A (optimization)</td>
+                  <td>Cloud analytics</td>
+                  <td><span class="icon-cross" aria-label="None">&times;</span></td>
+                  <td>Platform trust</td>
+                </tr>
+                <tr>
+                  <td>Hubject</td>
+                  <td>Centralized clearing</td>
+                  <td>CDRs centralized</td>
+                  <td><span class="icon-cross" aria-label="None">&times;</span></td>
+                  <td>Regulated intermediary</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 7: REGULATORY ALIGNMENT
+         ============================================================ -->
+    <section class="section section--alt" id="regulatory">
+      <div class="container">
+        <div class="section__label">Regulatory Alignment</div>
+        <h2 class="section__title">Built for the regulatory moment</h2>
+        <p class="section__subtitle" style="margin-bottom: var(--space-8);">Aligned with the four key frameworks shaping fleet EV charging in California.</p>
+
+        <div class="reg-grid fade-in">
+          <div class="reg-card">
+            <div class="reg-card__tag">Federal</div>
+            <h3><a href="https://www.fhwa.dot.gov/environment/nevi/" target="_blank" rel="noopener noreferrer">NEVI</a></h3>
+            <p class="reg-card__req">Session-level data reporting, OCPP 2.0.1</p>
+            <p class="reg-card__align">SessionReceiptV1 captures all required fields</p>
+          </div>
+          <div class="reg-card">
+            <div class="reg-card__tag">California</div>
+            <h3><a href="https://ww2.arb.ca.gov/lcfs-verification" target="_blank" rel="noopener noreferrer">LCFS 2026</a></h3>
+            <p class="reg-card__req">Third-party verification of EV credits</p>
+            <p class="reg-card__align">Immutable receipts, audit-ready evidence</p>
+          </div>
+          <div class="reg-card">
+            <div class="reg-card__tag">CARB</div>
+            <h3><a href="https://ww2.arb.ca.gov/our-work/programs/advanced-clean-fleets" target="_blank" rel="noopener noreferrer">Advanced Clean Fleets</a></h3>
+            <p class="reg-card__req">Zero-emission fleet purchases 2024&ndash;2035</p>
+            <p class="reg-card__align">Settlement infrastructure for fleet charging</p>
+          </div>
+          <div class="reg-card">
+            <div class="reg-card__tag">State</div>
+            <h3><a href="https://laincubator.org/tep-sets-nation-leading-school-bus-electrification/" target="_blank" rel="noopener noreferrer">TEP Roadmap 3.0</a></h3>
+            <p class="reg-card__req">129,000 chargers by 2028</p>
+            <p class="reg-card__align">Scalable multi-stakeholder settlement</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 8: TECHNOLOGY STACK
+         ============================================================ -->
+    <section class="section" id="tech-stack">
+      <div class="container container--narrow">
+        <div class="section__label">Technology Stack</div>
+        <h2 class="section__title">Production-grade components</h2>
+        <p class="section__subtitle" style="margin-bottom: var(--space-6);">47 passing smart contract unit tests. Phase 0 components built and tested.</p>
+
+        <div class="tech-grid fade-in">
+          <div class="tech-item">
+            <span class="tech-item__label">OCPP Proxy</span>
+            <span class="tech-item__value">Node.js</span>
+          </div>
+          <div class="tech-item">
+            <span class="tech-item__label">Smart Contracts</span>
+            <span class="tech-item__value">Solidity</span>
+          </div>
+          <div class="tech-item">
+            <span class="tech-item__label">Evidence Store</span>
+            <span class="tech-item__value">PostgreSQL (immutable)</span>
+          </div>
+          <div class="tech-item">
+            <span class="tech-item__label">Contract Deployment</span>
+            <span class="tech-item__value">Hardhat</span>
+          </div>
+          <div class="tech-item">
+            <span class="tech-item__label">Chain Gateway</span>
+            <span class="tech-item__value">ethers.js v6</span>
+          </div>
+          <div class="tech-item">
+            <span class="tech-item__label">Blockchain</span>
+            <span class="tech-item__value">Base Sepolia → Base Mainnet</span>
+          </div>
+          <div class="tech-item">
+            <span class="tech-item__label">Settlement Currency</span>
+            <span class="tech-item__value">USDC (Circle)</span>
+          </div>
+        </div>
+
+        <div class="academic-note fade-in">
+          <p><strong>Academic Validation:</strong> <a href="https://doi.org/10.1109/CIEES66347.2025.11300081" target="_blank" rel="noopener noreferrer">Sejfuli-Ramadani et al. (IEEE CIEES 2025)</a> validates the core approach. <a href="https://arxiv.org/abs/2202.04631" target="_blank" rel="noopener noreferrer">Van Aubel &amp; Poll (2022)</a> documented OCPP security needs that EV-CLEAR addresses.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 9: LA28 & IMPACT
+         ============================================================ -->
+    <section class="section section--alt" id="impact">
+      <div class="container">
+        <div class="section__label">LA28 &amp; Impact</div>
+        <h2 class="section__title">Olympics alignment &amp; environmental justice</h2>
+
+        <div class="impact-grid fade-in">
+          <div class="impact-block">
+            <h3>LA28 Olympics</h3>
+            <ul class="impact-list" role="list">
+              <li>Explicitly designed for event-scale temporary MD/HD fleet charging</li>
+              <li>Going for Gold Blueprint (Dec 2024) identified priority MHD charging investments</li>
+              <li>Tiger Team (Voltera, Highland Electric, Smith Electric) working on catalytic EV charging projects</li>
+              <li>Software-based settlement deploys without physical infrastructure changes</li>
+            </ul>
+          </div>
+          <div class="impact-block">
+            <h3>Equity &amp; Environmental Justice</h3>
+            <ul class="impact-list" role="list">
+              <li>MD/HD freight is #1 source of air pollution in Greater Los Angeles</li>
+              <li>Neutral settlement ensures smaller fleet operators (often BIPOC-owned) are not disadvantaged</li>
+              <li>Audit-grade evidence protects Justice40 funds and public investments</li>
+              <li>Site-specific environmental attribution</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ============================================================
+         SECTION 11: TEAM
+         ============================================================ -->
+    <section class="section section--alt" id="team">
+      <div class="container container--narrow">
+        <div class="section__label">Team</div>
+        <h2 class="section__title">Leadership</h2>
+
+        <div class="team-card fade-in">
+          <div class="team-card__avatar">
+            <img src="./assets/marco-headshot.jpg" alt="Marco Graziano" width="80" height="80" class="team-card__photo" loading="lazy">
+          </div>
+          <div class="team-card__info">
+            <h3>Marco Graziano</h3>
+            <p class="team-card__role">CEO &amp; Founder</p>
+            <p class="team-card__bio">Deep experience in infrastructure, distributed systems, and applied blockchain across energy, IoT, and regulated environments.</p>
+            <div class="team-card__links">
+              <a href="mailto:marco@grazianolabs.com" class="team-card__email">marco@grazianolabs.com</a>
+              <a href="https://www.linkedin.com/in/marcoeg" target="_blank" rel="noopener noreferrer" class="team-card__linkedin">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <svg width="24" height="24" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 4L6 14v20l18 10 18-10V14L24 4z" stroke="currentColor" stroke-width="2" fill="none"/>
+              <circle cx="24" cy="24" r="4" fill="currentColor" opacity="0.9"/>
+              <circle cx="24" cy="4" r="2.5" fill="currentColor"/>
+              <circle cx="42" cy="14" r="2.5" fill="currentColor"/>
+              <circle cx="6" cy="34" r="2.5" fill="currentColor"/>
+            </svg>
+            <span>EV-CLEAR</span>
+          </div>
+          <p class="footer__corp">Graziano Labs Corp.</p>
+          <p class="footer__address">Palo Alto, CA 94306</p>
+        </div>
+        <div class="footer__links">
+          <a href="mailto:marco@grazianolabs.com">Contact</a>
+          <a href="https://github.com/marcoeg/evclear.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2026 Graziano Labs Corp. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
